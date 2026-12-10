@@ -320,6 +320,20 @@ describe('documentation site', () => {
     expect(getComputedStyle(q('#icon')!).borderTopStyle).toBe('none');
   });
 
+  it('starts the sidebar and the article title at one height, 16px below the breadcrumb', async () => {
+    stubFetch(CONFIG_HTML);
+    renderConfig();
+
+    await vi.waitFor(() => expect(q('.docs-main article.markdown-body h1')).not.toBeNull());
+    const breadcrumbBottom = q('.docs-breadcrumb')!.getBoundingClientRect().bottom;
+    const sidebarTop = q('.docs-sidebar')!.getBoundingClientRect().top;
+    const titleTop = q('.docs-main article.markdown-body h1')!.getBoundingClientRect().top;
+    // The grid gap must not add a row gap to the breadcrumb's own margin, and the GitHub markdown reset
+    // `.markdown-body { margin-top: 25px }` must not push the title below the sidebar.
+    expect(sidebarTop - breadcrumbBottom).toBeCloseTo(16, 1);
+    expect(titleTop).toBeCloseTo(sidebarTop, 1);
+  });
+
   it('scrolls to the URL fragment once the fetched article is in the DOM', async () => {
     stubFetch(CONFIG_HTML);
     const scrollIntoView = vi.fn();

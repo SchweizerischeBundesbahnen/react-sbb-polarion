@@ -5,7 +5,8 @@
 .docs {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: 32px;
+  /* Column gutter only: a row gap would add to the breadcrumb's own bottom margin. */
+  gap: 0 32px;
   align-items: start;
 }
 
@@ -21,6 +22,12 @@
   min-width: 0; /* let the content column shrink instead of overflowing the grid */
 }
 
+/* The GitHub markdown sheet gives the article a 25px top margin, which would drop the title below the
+   top of the sidebar. */
+.docs-main .markdown-body {
+  margin-top: 0;
+}
+
 /* --- Breadcrumb (spans all columns) --- */
 
 .docs-breadcrumb {
@@ -28,7 +35,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--sbb-color-cloud, #e0e0e0);
   font-size: 0.85em;
@@ -295,5 +302,6 @@
   .docs-sidebar {
     position: static;
     max-height: none;
+    margin-bottom: 32px; /* stacked above the article, where the grid has no row gap */
   }
 }
