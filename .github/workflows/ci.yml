@@ -43,7 +43,7 @@ jobs:
     # Pinned to the installed Playwright version (see package-lock.json) so the visual-test
     # screenshots match the references generated via `npm run test:update:docker`. Bump this tag
     # together with any Playwright bump (same rule as scripts/docker-test.mjs).
-    container: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    container: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
     # This IS the reference environment for the committed screenshots, so the visual suites must
     # assert here (they skip themselves anywhere else - see vitest.config.ts).
     env:
