@@ -10,7 +10,9 @@
   "type": "module",
   "files": [
     "dist",
-    "eslint"
+    "eslint",
+    "fonts",
+    "vite"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -30,6 +32,10 @@
     "./eslint-config": {
       "types": "./eslint/index.d.ts",
       "import": "./eslint/index.js"
+    },
+    "./vite": {
+      "types": "./vite/index.d.ts",
+      "import": "./vite/index.js"
     }
   },
   "style": "./dist/style.css",
@@ -61,7 +67,8 @@
     "eslint-plugin-react-hooks": ">=5.0.0",
     "eslint-plugin-jsx-a11y-x": ">=0.2.0",
     "eslint-config-prettier": ">=9.0.0",
-    "globals": ">=15.0.0"
+    "globals": ">=15.0.0",
+    "vite": ">=7.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -106,6 +113,9 @@
     "minimatch": "^11.0.1"
   },
   "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    },
     "axe-core": {
       "optional": true
     },

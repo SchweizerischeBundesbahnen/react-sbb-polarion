@@ -302,6 +302,23 @@ Two rules are excluded on purpose, because fixing them requires significant desi
 (the placeholder and inactive-tab text color is a shared token in the vendored generic CSS) and
 `target-size` (the compact Polarion controls are smaller than 24x24 px).
 
+### Selawik in the Vitest tests: `@sbb-polarion/react-sbb-polarion/vite`
+
+```ts
+import { polarionFonts } from '@sbb-polarion/react-sbb-polarion/vite';
+
+export default defineConfig({
+  plugins: [react(), polarionFonts()],
+  // ...
+});
+```
+
+The `@font-face` rules of the library load Selawik from `/polarion/ria/fonts/selawik/`, which only Polarion
+serves. `polarionFonts()` serves the same files in the Vite dev server of the Vitest browser tests, so the
+visual references show the font Polarion shows instead of Liberation Sans. Add it to `vitest.config.ts`
+only: the production build does not need it. The font files are Selawik 1.01 from microsoft/Selawik
+(OFL-1.1), in `fonts/selawik/` with their license.
+
 ### Where the axe cases go in an extension
 
 The team standard: each page's own test file calls `pageViolations()` from
@@ -594,9 +611,9 @@ Component **and** generic control CSS are bundled into one stylesheet, imported 
 
 **Separate entry points**, for an extension's tooling rather than its UI (see
 [Accessibility checks for the extensions](#accessibility-checks-for-the-extensions)):
-`@sbb-polarion/react-sbb-polarion/eslint-config` (`polarionEslintConfig`, `PolarionEslintOptions`) and
+`@sbb-polarion/react-sbb-polarion/eslint-config` (`polarionEslintConfig`, `PolarionEslintOptions`),
 `@sbb-polarion/react-sbb-polarion/testing` (`a11yViolations`, `pageViolations`, `A11yViolation`,
-`A11yOptions`).
+`A11yOptions`) and `@sbb-polarion/react-sbb-polarion/vite` (`polarionFonts`).
 
 ### Live Report widgets exported alone
 
