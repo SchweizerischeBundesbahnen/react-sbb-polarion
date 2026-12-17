@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+import { polarionFonts } from './vite/index.js';
 
 // Per-component subfolder derived from the test file name so references group by component as the suite
 // grows, e.g. "SearchableSelect.visual.test.tsx" -> "SearchableSelect".
@@ -20,7 +21,8 @@ const pixelReferences = process.env.PIXEL_REFERENCES === '1';
 
 export default defineConfig({
   define: { __PIXEL_REFERENCES__: pixelReferences },
-  plugins: [react()],
+  // Serves Selawik where the @font-face rules look for it, as the extensions do through the published plugin.
+  plugins: [react(), polarionFonts()],
   test: {
     // Tests live under test/, not co-located in src/.
     include: ['test/**/*.{test,spec}.{ts,tsx}'],
