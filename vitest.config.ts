@@ -98,10 +98,13 @@ export default defineConfig({
       // references reproducible. Without it Chromium places a glyph on the subpixel its layout lands on and
       // picks the phase to rasterize it at from what it has already drawn in the same browser, so a
       // reference agrees with the runs that had the same files ahead of it and with no others.
+      // `--font-render-hinting=none` keeps the outline widths of the glyphs. With hinting on Linux,
+      // FreeType rounds each advance up to a whole pixel, and the Selawik text spreads apart, unlike
+      // in Polarion on Windows or macOS.
       provider: playwright({
         contextOptions: { viewport: { width: 1920, height: 2200 } },
         launchOptions: {
-          args: ['--disable-font-subpixel-positioning', '--disable-lcd-text'],
+          args: ['--font-render-hinting=none', '--disable-font-subpixel-positioning', '--disable-lcd-text'],
         },
       }),
       headless: true,
