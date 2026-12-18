@@ -591,7 +591,7 @@ export default class SearchableDropdown {
             if (wasOpen) {
                 this.trigger.focus();
             }
-        } else if (e.key === 'Backspace' && (!this._hasSearchBox || this.searchInput.value === '')) {
+        } else if (e.key === 'Backspace' && (e.target !== this.searchInput || this.searchInput.value === '')) {
             // An open popup: Backspace in a non-empty search box edits the query, as usual.
             this._removeLastChip(e);
         }
@@ -612,9 +612,9 @@ export default class SearchableDropdown {
         e.preventDefault();
         this.selectItem(last);
         // The change event rebuilt this.items, but selectItem() drew the list from the old objects.
-        // The search query is empty here, so the full list is what the open popup shows.
+        // Redraw the open list from the current items, with the search query still applied.
         if (this.isOpen) {
-            this._renderOptions(this.items);
+            this._renderOptions(this._filterItems(this._hasSearchBox ? this.searchInput.value : ''));
         }
     }
 
