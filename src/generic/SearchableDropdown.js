@@ -611,6 +611,11 @@ export default class SearchableDropdown {
         }
         e.preventDefault();
         this.selectItem(last);
+        // The change event rebuilt this.items, but selectItem() drew the list from the old objects.
+        // The search query is empty here, so the full list is what the open popup shows.
+        if (this.isOpen) {
+            this._renderOptions(this.items);
+        }
     }
 
     // Items whose label contains the query (case-insensitive). Empty query → all items. Shared by

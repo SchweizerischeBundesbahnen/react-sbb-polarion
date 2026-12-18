@@ -415,6 +415,17 @@ describe('SearchableSelect (React wrapper, multi-select)', () => {
     expect(options().map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
   });
 
+  it('Backspace twice in the open popup keeps its checkmarks in step with the chips', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ initial: ['a', 'b', 'c'], onValues });
+    mousedown(multiTrigger());
+    expect(backspace(searchBox())).toBe(true);
+    expect(backspace(searchBox())).toBe(true);
+    expect(onValues).toHaveBeenLastCalledWith(['a']);
+    await vi.waitFor(() => expect(chipLabels()).toEqual(['First']));
+    expect(options().map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+  });
+
   it('Backspace in a search box with text edits the query, not the selection', async () => {
     const onValues = vi.fn();
     await mountMulti({ initial: ['a', 'c'], onValues });
