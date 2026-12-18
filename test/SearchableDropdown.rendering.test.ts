@@ -270,6 +270,20 @@ describe('multi-select chips', () => {
     dropdown.destroy();
   });
 
+  it('Backspace leaves a selected disabled option as it is', () => {
+    const select = document.createElement('select');
+    select.multiple = true;
+    select.innerHTML = '<option value="a" selected>A</option><option value="b" selected disabled>B</option>';
+    fixture.appendChild(select);
+    const dropdown = new SearchableDropdown({ element: select, multiselect: true, rememberSelection: false });
+    const event = new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true });
+    dropdown.trigger.dispatchEvent(event);
+    // The last chip is a disabled option, which its × does not remove either.
+    expect(event.defaultPrevented).toBe(false);
+    expect(dropdown.getSelectedValue()).toEqual(['a', 'b']);
+    dropdown.destroy();
+  });
+
   it('shows the placeholder when nothing is selected', () => {
     const dropdown = new SearchableDropdown({
       selectContainer: buildContainer(),

@@ -513,6 +513,8 @@ export default class SearchableDropdown {
                 // an enclosing <form> from submitting with the stale wrapped-<input> value.
                 e.preventDefault();
                 this._commitEditableValue();
+            } else if (e.key === 'Backspace') {
+                this._removeLastChip(e);
             } else if (e.key === 'ArrowDown' || (!this.editable && (e.key === 'Enter' || e.key === ' '))) {
                 e.preventDefault();
                 this._open();
@@ -589,7 +591,26 @@ export default class SearchableDropdown {
             if (wasOpen) {
                 this.trigger.focus();
             }
+        } else if (e.key === 'Backspace' && (!this._hasSearchBox || this.searchInput.value === '')) {
+            // An open popup: Backspace in a non-empty search box edits the query, as usual.
+            this._removeLastChip(e);
         }
+    }
+
+    // react-sbb-polarion patch (not in upstream generic): Backspace removes the last chip of a
+    // multi-select, as a click on its × does. The × listens to mousedown only, so a keyboard user
+    // could not remove a chip. The default is cancelled only when a chip goes away.
+    _removeLastChip(e) {
+        if (!this.multiselect || (this.isSelect && this.originalElement.disabled)) {
+            return;
+        }
+        const selected = this.items.filter(i => i.selected);
+        const last = selected[selected.length - 1];
+        if (!last || last.disabled) {
+            return;
+        }
+        e.preventDefault();
+        this.selectItem(last);
     }
 
     // Items whose label contains the query (case-insensitive). Empty query → all items. Shared by

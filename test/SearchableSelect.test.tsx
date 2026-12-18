@@ -123,6 +123,9 @@ const optionByText = (text: string): HTMLElement => {
 const multiTrigger = () => q<HTMLElement>('.searchable-dropdown .sd-trigger-multi');
 const chips = () => Array.from(document.querySelectorAll<HTMLElement>('.sd-chip .sd-chip-label'));
 const chipLabels = () => chips().map((c) => (c.textContent ?? '').trim());
+// Fires Backspace and returns whether it was cancelled. The dropdown cancels it only when it removes a chip.
+const backspace = (node: Element): boolean =>
+  !node.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true }));
 
 async function mount(props: Parameters<typeof Controlled>[0] = {}): Promise<void> {
   render(<Controlled {...props} />);
@@ -307,6 +310,14 @@ describe('SearchableSelect (React wrapper, single-select)', () => {
     mousedown(trigger());
     expect(labels()).toEqual(['First', 'Second', 'Third']);
   });
+
+  it('Backspace on the trigger keeps the value', async () => {
+    const onValue = vi.fn();
+    await mount({ initial: 'b', allowEmpty: true, onValue });
+    expect(backspace(trigger())).toBe(false);
+    expect(onValue).not.toHaveBeenCalled();
+    expect(trigger()).toHaveValue('Second');
+  });
 });
 
 describe('SearchableSelect (React wrapper, multi-select)', () => {
@@ -364,6 +375,54 @@ describe('SearchableSelect (React wrapper, multi-select)', () => {
     mousedown(q<HTMLElement>('.sd-chip .sd-chip-remove'));
     expect(onValues).toHaveBeenCalledWith(['b']);
     await vi.waitFor(() => expect(chipLabels()).toEqual(['Second']));
+  });
+
+  it('Backspace on the closed trigger removes the last chip', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ initial: ['a', 'b', 'c'], onValues });
+    expect(backspace(multiTrigger())).toBe(true);
+    expect(onValues).toHaveBeenCalledWith(['a', 'b']);
+    expect(Array.from(wrappedSelect().selectedOptions).map((o) => o.value)).toEqual(['a', 'b']);
+    await vi.waitFor(() => expect(chipLabels()).toEqual(['First', 'Second']));
+    expect(container().classList.contains('open')).toBe(false);
+  });
+
+  it('Backspace does nothing while nothing is selected', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ placeholder: 'All items', onValues });
+    expect(backspace(multiTrigger())).toBe(false);
+    expect(onValues).not.toHaveBeenCalled();
+    expect(q('.sd-trigger-multi .sd-placeholder').textContent).toBe('All items');
+  });
+
+  it('Backspace does nothing while the control is disabled', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ initial: ['a'], loading: true, onValues });
+    expect(backspace(multiTrigger())).toBe(false);
+    expect(onValues).not.toHaveBeenCalled();
+    expect(chipLabels()).toEqual(['First']);
+  });
+
+  it('Backspace in the empty search box of the open popup removes the last chip', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ initial: ['a', 'c'], onValues });
+    mousedown(multiTrigger());
+    expect(backspace(searchBox())).toBe(true);
+    expect(onValues).toHaveBeenCalledWith(['a']);
+    await vi.waitFor(() => expect(chipLabels()).toEqual(['First']));
+    // The popup stays open and its checkmarks follow the selection.
+    expect(container().classList.contains('open')).toBe(true);
+    expect(options().map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+  });
+
+  it('Backspace in a search box with text edits the query, not the selection', async () => {
+    const onValues = vi.fn();
+    await mountMulti({ initial: ['a', 'c'], onValues });
+    mousedown(multiTrigger());
+    typeInto(searchBox(), 'Th');
+    expect(backspace(searchBox())).toBe(false);
+    expect(onValues).not.toHaveBeenCalled();
+    expect(chipLabels()).toEqual(['First', 'Third']);
   });
 
   it('repaints the chips when the selection is driven from React state', async () => {

@@ -407,7 +407,8 @@ before renaming or moving either.
 
 `SearchableSelect` is the shared combobox for both selection modes. By default it is a single-select
 (`value: string`); pass `multiple` and it renders checkbox options in the popup and one removable chip
-per selection, with `value` / `onChange` switching to a string list. Options may carry `iconURL`,
+per selection, with `value` / `onChange` switching to a string list. Backspace on the focused trigger, or in
+the empty search box of the open list, removes the last chip. Options may carry `iconURL`,
 `iconBg` and `indent`, so a nested or icon-bearing list needs no bespoke control. An option may also carry
 a `hint`, secondary text such as the ID of an entity listed by its title: the open list shows it small and
 italic at the right of the row, and the search matches it. The trigger shows the name only. An `inherited`
