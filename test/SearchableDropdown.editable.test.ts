@@ -49,6 +49,17 @@ describe('SearchableDropdown - editable (free-text) mode', () => {
     dd.destroy();
   });
 
+  it('leaves Backspace to the text field', () => {
+    const input = editableInput('42');
+    const dd = new SearchableDropdown({ element: input, editable: true, rememberSelection: false });
+    const event = new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true });
+    dd.trigger.dispatchEvent(event);
+    // The key deletes typed text, so the dropdown must not cancel it.
+    expect(event.defaultPrevented).toBe(false);
+    expect(input.value).toBe('42');
+    dd.destroy();
+  });
+
   it('focus opens the full list', () => {
     const dd = new SearchableDropdown({
       element: editableInput(''),
