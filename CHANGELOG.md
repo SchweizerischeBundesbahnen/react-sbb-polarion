@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.1.2](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/compare/v3.1.1...v3.1.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* remove the extra space between the docs breadcrumb and the content ([#187](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/issues/187)) ([da1060a](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/da1060a23879febd1fd32e17dd66a3ca02dc2eac)), refs [#186](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/issues/186)
+* update dependency @testing-library/jest-dom to v8 ([#182](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/issues/182)) ([e59eb65](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/e59eb65284858adc17ae973177e8f67671199dab))
+* update dependency @trivago/prettier-plugin-sort-imports to v6.0.3 ([e9b68ca](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/e9b68ca4d3b0c9d15490dbcd49bdfe4469f35bf3))
+* update dependency @trivago/prettier-plugin-sort-imports to v6.1.0 ([0ee3310](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/0ee33109b7c81cb115de3c4e6a4424737b45937b))
+* update dependency @trivago/prettier-plugin-sort-imports to v6.1.2 ([fffc81d](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/fffc81d8a2f13abe7f819041df9c787318c8cc26))
+* update dependency @trivago/prettier-plugin-sort-imports to v7 ([#188](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/issues/188)) ([77be638](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/77be638d8ce513bcd7d3baf1a1944568776f0f87))
+* update dependency @types/react to v19.3.1 ([83a97d4](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/83a97d46c803ab181474625be2be6ce7b6f2faf1))
+* update dependency @types/react to v19.3.3 ([1a01a45](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/1a01a4533b69d77dffc6219bf4538b21bda98cf4))
+* update dependency @types/react to v19.3.4 ([a56819f](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/a56819fcfbde9189cbe7723cad6d809384d13e44))
+* update dependency @vitejs/plugin-react to v6.3.1 ([288dcab](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/288dcabaf12689eb2b04b2332ff3816670682301))
+* update dependency eslint to v10.16.0 ([29842db](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/29842db5c9b0e6168711dc388bf1eadf46815a2d))
+* update dependency eslint to v10.17.0 ([fcf7e40](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/fcf7e406d579df5fefe87a3cc4b1d9689243d566))
+* update dependency eslint-config-prettier to v10.1.9 ([44973e3](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/44973e3020c176c59972a9048222bcd88489774f))
+* update dependency eslint-config-prettier to v10.2.0 ([3841e77](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/3841e77ac63ad017401ea4f70d468ea1be627165))
+* update dependency eslint-plugin-jsx-a11y-x to v0.2.1 ([0beedcd](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/0beedcdec5b3af74ad30be61cf106e85bca86e30))
+* update dependency globals to v17.15.0 ([fd90bbb](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/fd90bbbdcd8708672ce11159ea9ed7d1b427f216))
+* update dependency prettier to v3.10.2 ([0bc18f4](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/0bc18f47499a49e79333245db061baa9d3c7422a))
+* update dependency prettier to v3.10.3 ([d9faa8e](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/d9faa8e7bbcff0818d1b00300dfb47a88f0a2020))
+* update dependency typescript-eslint to v8.74.0 ([2492bec](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/2492bec3f94e8c2a1317f71d66404d3ebac4464d))
+* update dependency typescript-eslint to v8.75.0 ([81dde7d](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/81dde7d67d3bdb5cadd614449578c17403f2c852))
+* update dependency typescript-eslint to v8.76.0 ([298c0ac](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/298c0acf05ed94d5648a862e52898c804ea747e0))
+* update dependency vite to v8.4.0 ([cb3ea88](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/cb3ea88be1431782fb67e455d3709aea7959d216))
+* update dependency vite to v8.4.1 ([e41520d](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/e41520d2095ed9870fcc3c2836d99ed71cfad8b6))
+* update dependency vite to v8.4.2 ([0845c86](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/0845c862f268ac66c3ae1b0445ce6c7092447b13))
+* update dependency vite to v8.4.3 ([594072a](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/594072aea7245b340eef7abd26d8e136ec7485de))
+* update dependency vite to v8.4.4 ([910cfc5](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/910cfc59a5710aff79bd349f366ec902afc870d1))
+* update playwright to v1.66.0 ([#183](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/issues/183)) ([68a60cd](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/68a60cd380fe12e9613a9f8d0085e5220c9df0c3))
+* update vitest monorepo to v5.1.1 ([e44e142](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/e44e142830a81715dd839fe035b941842b1f9f47))
+* update vitest monorepo to v5.1.2 ([9ad2ac7](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/commit/9ad2ac766fb1d5535664d1b8439e1fc76faa8a78))
+
 ## [3.1.1](https://github.com/SchweizerischeBundesbahnen/react-sbb-polarion/compare/v3.1.0...v3.1.1) (2026-11-20)
 
 
